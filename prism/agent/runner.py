@@ -44,15 +44,15 @@ from prism.agent.hypotheses import (
 )
 from prism.checkpoints import load_structure_generator as load_flow
 from prism.simulation.contracts import GridSpec
-from prism.simulation.simulate import Q_MIN, Q_MAX, N_BINS
 
 def pattern_on_grid(tth: np.ndarray, intensity: np.ndarray, wavelength: float):
     """Measured (2θ°, I) → model Q grid, measured-window mask, max-normalised."""
 
     order = np.argsort(tth)
     tth, intensity = tth[order], np.clip(intensity[order], 0, None)
-    q = 4 * math.pi * np.sin(np.radians(tth) / 2) / wavelength
-    grid = np.linspace(Q_MIN, Q_MAX, N_BINS)
+    q = 4 * np.pi * np.sin(np.radians(tth) / 2) / wavelength
+    spec = GridSpec()
+    grid = np.linspace(spec.q_min, spec.q_max, spec.n_bins)
     mask = (grid >= q.min()) & (grid <= q.max())
     obs = np.where(mask, np.interp(grid, q, intensity), 0.0)
     return (obs / max(obs.max(), 1e-12)).astype(np.float32), mask.astype(np.float32)
