@@ -1,25 +1,55 @@
 <p align="center">
-  <img src="docs/prism.png" width="100%" alt="PRISM — Crystal structure determination from powder diffraction. Experimental powder pattern and reference structure of coumarin, COD 1546047.">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/hero-light.png">
+    <img src="docs/hero-light.png" width="100%" alt="PRISM · Powder diffraction and crystal packing of coumarin">
+  </picture>
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2612.11138"><img src="docs/paper.svg" height="35" alt="arXiv  ·  Paper"/></a> &nbsp;
-  <a href="https://huggingface.co/cWendi/PRISM"><img src="docs/models.svg" height="35" alt="Hugging Face"/></a> &nbsp;
-  <a href="https://github.com/WENDI-CAI/PRISM/tree/main/data/cod206"><img src="docs/dataset.svg" height="35" alt="COD-206"/></a> &nbsp;
-  <a href="#quick-start"><img src="docs/start.svg" height="35" alt="Quick start"/></a>
+  <strong>Universal crystal structure determination from powder diffraction<br>via deep learning and a closed-loop agentic framework</strong>
 </p>
 
-<h3 align="center">
-  <a href="https://arxiv.org/abs/2612.11138">Universal crystal structure determination from powder diffraction<br>via deep learning and a closed-loop agentic framework</a>
-</h3>
-<p align="center">Wendi Cai &nbsp;·&nbsp; Fanyang Mo<br><em>Peking University</em></p>
-**PRISM** takes a powder X-ray diffraction (PXRD) pattern and a chemical description, then returns ranked three-dimensional crystal structures. It covers molecular crystals, inorganic solids and extended networks across all seven crystal systems and 230 space groups.
+<p align="center">Wendi Cai &nbsp;·&nbsp; Fanyang Mo &nbsp;—&nbsp; <em>Peking University</em></p>
 
-The symmetry predictor ranks space groups and Wyckoff positions. A flow-matching generator builds candidates under those symmetry constraints. The agent compares each candidate’s simulated diffraction pattern with the measurement, then revises the symmetry, samples new conformations or refines the structure.
+<p align="center">
+  <a href="https://arxiv.org/abs/2612.11138"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/paper-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/badges/paper-light.svg"><img src="docs/badges/paper-light.svg" height="28" alt="Paper · arXiv:2612.11138"></picture></a>
+  <a href="https://huggingface.co/cWendi/PRISM"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/models-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/badges/models-light.svg"><img src="docs/badges/models-light.svg" height="28" alt="Checkpoints · Hugging Face"></picture></a>
+  <a href="https://github.com/WENDI-CAI/PRISM/tree/main/data/cod206"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/dataset-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/badges/dataset-light.svg"><img src="docs/badges/dataset-light.svg" height="28" alt="Benchmark · COD-206"></picture></a>
+  <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/start-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/badges/start-light.svg"><img src="docs/badges/start-light.svg" height="28" alt="Quick Start"></picture></a>
+  <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/license-dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/badges/license-light.svg"><img src="docs/badges/license-light.svg" height="28" alt="License · MIT"></picture></a>
+</p>
 
-## Quick start
+**PRISM** turns a powder X-ray diffraction (PXRD) pattern and a chemical description into ranked 3D crystal structures. It covers all seven crystal systems and 230 space groups, from flexible 0D molecular crystals and metal complexes to inorganic solids and 1D–3D periodic networks.
 
-### Installation
+**P-PXRD** predicts symmetry, **G-PXRD** generates structures under those constraints, and the **PRISM Agent** uses differences between simulated and measured patterns to revise symmetry, resample or refine candidates.
+
+## Overview & Key Results
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/overview-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/overview-light.png">
+    <img src="docs/overview-light.png" width="100%" alt="PRISM inference loop and COD-206 solve rates. Blind Top-1 reached 44.7% and the blind pool oracle reached 69.4%.">
+  </picture>
+</p>
+
+A structure counts as solved when its packing RMSD is below 2 Å. **Top-1** scores the first-ranked structure. The **oracle** counts a success if any candidate in the pool meets the threshold.
+
+| Evaluation | Findings |
+| :--- | :--- |
+| **COD-206** | On 206 unseen scans, blind PRISM achieved **44.7%** Top-1 and **69.4%** oracle. With known space group (SG), Top-1 peaked at **50.5%** (1,200 s) and finished at **48.5%** (1,800 s) with **74.3%** oracle. |
+| **1,000 crystals** | Blind Top-1 with early stopping reached **53.7%** on simulated patterns. Mean time was **52.8 s** on 100 targets with one A800 GPU. Top-1 was **56.6%** with known SG and **69.3%** with full discrete symmetry. |
+| **Confidence** | Ranking COD-206 predictions by the confidence margin across space groups yielded **100.0%** precision at 10% coverage (21/21) and **95.1%** at 20% (39/41). |
+| **Scope** | **7/7** crystal systems and **230/230** space groups. COD-206 spans molecular crystals, inorganic solids, coordination polymers and extended frameworks. |
+
+At **1,800 s** per pattern, blind PRISM solved 92 cases, **3.8×** as many as GALLOP-Pawley (24, 11.7%) and **7.1×** as many as FOX-PT (13, 6.3%). GALLOP-Pawley peaked at **13.1%** at 120 s.
+
+## Quick Start
+
+<a name="installation"></a>
+
+### 1. Installation
 
 ```bash
 git clone https://github.com/WENDI-CAI/PRISM.git
@@ -31,7 +61,7 @@ python -m pip install -e . huggingface_hub
 python -m pytest tests/
 ```
 
-### Model checkpoints
+### 2. Model Checkpoints
 
 Download the two diffraction-conditioned models used in the example from [Hugging Face](https://huggingface.co/cWendi/PRISM/tree/main).
 
@@ -60,9 +90,23 @@ On Linux, `sha256sum -c SHA256SUMS.txt` also works inside the checkpoints direct
 
 </details>
 
-### Solve a powder pattern
+### 3. Solve an Experimental Powder Pattern
 
-Try **coumarin** ([COD 1546047](data/cod206/spectra_xy/1546047.xy)), the example in the banner. This small CPU run generates four candidates from the measured pattern and molecular SMILES. It uses no known space group or reference coordinates.
+Try **coumarin** (C₉H₆O₂, [COD 1546047](data/cod206/spectra_xy/1546047.xy)) with its measured Cu Kα pattern (λ = 1.54056 Å). Both examples use only the scan, wavelength and molecular SMILES. The four-candidate CPU budget is a quick check of the pipeline. See the [paper](https://arxiv.org/pdf/2612.11138) for the benchmark protocol.
+
+#### Command line
+
+```bash
+python scripts/solve_crystal.py \
+  --predictor checkpoints/P-PXRD/model.pt \
+  --generator checkpoints/G-PXRD/model.pt \
+  --pattern data/cod206/spectra_xy/1546047.xy \
+  --wavelength 1.54056 --smiles 'O=c1ccc2ccccc2o1' \
+  --regime standard --budget 4 --top 4 --seed 0 --device cpu \
+  --out outputs/1546047-cli
+```
+
+#### Python API
 
 ```python
 import numpy as np
@@ -93,37 +137,41 @@ out = agent.resolve(
 print(len(out["ranked"]))
 ```
 
-Open `outputs/1546047/cifs/` for the candidate structures and `ranked.json` for their scores. The agent also writes its decisions to `trace.json`. This example checks the inference pipeline with a small search budget. See the [paper](https://arxiv.org/pdf/2612.11138) for the full experimental protocol.
+The CLI writes to `outputs/1546047-cli/` and the Python example writes to `outputs/1546047/`. Each directory contains the candidate structures in `cifs/`, their ranking and scores in `ranked.json`, and the agent’s decisions in `trace.json`.
 
-## COD-206 benchmark
+## COD-206 Benchmark
 
-The [benchmark](data/cod206/) contains 206 experimental powder patterns from the Crystallography Open Database, grouped into 128 publication clusters. For blind evaluation, use the measured patterns and chemical inputs. Reserve reference structures for scoring.
+[COD-206](data/cod206/README.md) pairs **206 experimental patterns** (87 synchrotron and 119 laboratory scans) with structures from the Crystallography Open Database. The entries form **128 publication clusters**. Deduplication against the PRISM training corpus found zero structural overlap.
 
-| Resource | Contents |
+For blind evaluation, supply only the measured patterns and chemical inputs. Reserve the reference structures for scoring.
+
+| Resource | Path | Contents |
+| :--- | :--- | :--- |
+| Catalog | [`metadata/cod206_catalog.csv`](data/cod206/metadata/cod206_catalog.csv) | COD IDs, wavelengths, DOIs and scan metadata |
+| Measurements | [`spectra_xy/`](data/cod206/spectra_xy/) | 2θ in degrees and measured intensity |
+| Q grids | [`qgrid/`](data/cod206/qgrid/) | Raw and background-subtracted patterns |
+| Blind inputs | [`inputs/cod206_blind_inputs.pkl.gz`](data/cod206/inputs/cod206_blind_inputs.pkl.gz) | Chemistry, stoichiometry and connectivity |
+| Structures | [`structures_cif/`](data/cod206/structures_cif/) | Heavy-atom CIFs for packing RMSD evaluation |
+
+## Codebase Overview
+
+| Directory | Purpose |
 | :--- | :--- |
-| [Catalog](data/cod206/metadata/cod206_catalog.csv) | Sample IDs, wavelengths, literature DOIs and measurement metadata |
-| [Experimental scans](data/cod206/spectra_xy/) | Two-column files with 2θ in degrees and measured intensity |
-| [Q grids](data/cod206/qgrid/) | Raw and background-subtracted patterns on a common grid |
-| [Blind inputs](data/cod206/inputs/cod206_blind_inputs.pkl.gz) | Chemical and connectivity information |
-| [Reference structures](data/cod206/structures_cif/) | Heavy-atom CIFs for packing RMSD evaluation |
-
-<details>
-<summary>Explore the implementation</summary>
-
-- [Symmetry prediction](prism/symmetry/) covers chemical graph encoding, space groups and Wyckoff sites.
-- [Structure generation](prism/manifold/) implements rectified flow on symmetry-constrained coordinates.
-- [Diffraction simulation](prism/simulation/) includes the pattern encoder, forward models and refinement.
-- [Agent](prism/agent/) manages candidate generation, diagnosis and ranking.
-- [Evaluation](prism/evaluation/) provides packing RMSD, geometry checks and statistical tests.
-- [Baselines](prism/baselines/) contains the FOX-PT and GALLOP-Pawley implementations.
-
-</details>
+| [`prism/symmetry/`](prism/symmetry/) | Encode chemical graphs and predict space groups and Wyckoff sites |
+| [`prism/manifold/`](prism/manifold/) | Generate structures by rectified flow on symmetry-constrained coordinates |
+| [`prism/simulation/`](prism/simulation/) | Encode powder patterns, simulate diffraction and refine structures |
+| [`prism/agent/`](prism/agent/) | Plan the search, diagnose residuals and rank candidates |
+| [`prism/evaluation/`](prism/evaluation/) | Measure packing RMSD, check geometry and run statistical tests |
+| [`prism/baselines/`](prism/baselines/) | Run the FOX-PT and GALLOP-Pawley solvers |
+| [`scripts/`](scripts/) | Command-line entry points, including [`solve_crystal.py`](scripts/solve_crystal.py) |
+| [`configs/`](configs/) | YAML settings for prediction, generation and diffraction simulation |
 
 ## Citation
 
 ```bibtex
 @article{cai2026prism,
-  title   = {Universal crystal structure determination from powder diffraction via deep learning and a closed-loop agentic framework},
+  title   = {Universal crystal structure determination from powder diffraction
+             via deep learning and a closed-loop agentic framework},
   author  = {Cai, Wendi and Mo, Fanyang},
   journal = {arXiv preprint arXiv:2612.11138},
   year    = {2026},
