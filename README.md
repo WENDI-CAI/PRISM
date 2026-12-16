@@ -2,18 +2,17 @@
   <img src="docs/prism.png" width="100%" alt="PRISM — Crystal structure determination from powder diffraction. Experimental powder pattern and reference structure of coumarin, COD 1546047.">
 </p>
 
+<p align="center">
+  <a href="https://arxiv.org/abs/2612.11138"><img src="docs/paper.svg" height="35" alt="arXiv  ·  Paper"/></a> &nbsp;
+  <a href="https://huggingface.co/cWendi/PRISM"><img src="docs/models.svg" height="35" alt="Hugging Face"/></a> &nbsp;
+  <a href="https://github.com/WENDI-CAI/PRISM/tree/main/data/cod206"><img src="docs/dataset.svg" height="35" alt="COD-206"/></a> &nbsp;
+  <a href="#quick-start"><img src="docs/start.svg" height="35" alt="Quick start"/></a>
+</p>
+
 <h3 align="center">
   <a href="https://arxiv.org/abs/2612.11138">Universal crystal structure determination from powder diffraction<br>via deep learning and a closed-loop agentic framework</a>
 </h3>
 <p align="center">Wendi Cai &nbsp;·&nbsp; Fanyang Mo<br><em>Peking University</em></p>
-<p align="center">
-  <a href="https://arxiv.org/abs/2612.11138"><strong>Paper</strong></a> &nbsp;·&nbsp;
-  <a href="https://huggingface.co/cWendi/PRISM"><strong>Model hub</strong></a> &nbsp;·&nbsp;
-  <a href="data/cod206/"><strong>COD-206</strong></a> &nbsp;·&nbsp;
-  <a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp;
-  <a href="#citation"><strong>Citation</strong></a>
-</p>
-
 **PRISM** takes a powder X-ray diffraction (PXRD) pattern and a chemical description, then returns ranked three-dimensional crystal structures. It covers molecular crystals, inorganic solids and extended networks across all seven crystal systems and 230 space groups.
 
 The symmetry predictor ranks space groups and Wyckoff positions. A flow-matching generator builds candidates under those symmetry constraints. The agent compares each candidate’s simulated diffraction pattern with the measurement, then revises the symmetry, samples new conformations or refines the structure.
