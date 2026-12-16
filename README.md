@@ -33,7 +33,7 @@ python -m pytest tests/
 
 ### Model checkpoints
 
-The weights are pending upload. Once available, download the two diffraction-conditioned models used in the example from [Hugging Face](https://huggingface.co/cWendi/PRISM/tree/main).
+Download the two diffraction-conditioned models used in the example from [Hugging Face](https://huggingface.co/cWendi/PRISM/tree/main).
 
 ```bash
 hf download cWendi/PRISM --include "P-PXRD/*" "G-PXRD/*" --local-dir checkpoints
