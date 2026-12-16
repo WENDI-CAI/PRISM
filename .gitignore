@@ -10,3 +10,6 @@ dist/
 outputs/
 checkpoints/
 .DS_Store
+
+# Keep local experimental outputs out of the source distribution
+/results/
