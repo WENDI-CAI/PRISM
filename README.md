@@ -8,7 +8,7 @@
 <p align="center">Wendi Cai &nbsp;·&nbsp; Fanyang Mo<br><em>Peking University</em></p>
 <p align="center">
   <a href="https://arxiv.org/abs/2612.11138"><strong>Paper</strong></a> &nbsp;·&nbsp;
-  <a href="https://huggingface.co/cWendi/PRISM"><strong>Model weights</strong></a> &nbsp;·&nbsp;
+  <a href="https://huggingface.co/cWendi/PRISM"><strong>Model hub</strong></a> &nbsp;·&nbsp;
   <a href="data/cod206/"><strong>COD-206</strong></a> &nbsp;·&nbsp;
   <a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp;
   <a href="#citation"><strong>Citation</strong></a>
@@ -34,7 +34,7 @@ python -m pytest tests/
 
 ### Model checkpoints
 
-Download the two diffraction-conditioned models used in the example from [Hugging Face](https://huggingface.co/cWendi/PRISM/tree/main).
+The weights are pending upload. Once available, download the two diffraction-conditioned models used in the example from [Hugging Face](https://huggingface.co/cWendi/PRISM/tree/main).
 
 ```bash
 hf download cWendi/PRISM --include "P-PXRD/*" "G-PXRD/*" --local-dir checkpoints
