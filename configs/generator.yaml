@@ -1,0 +1,70 @@
+# G-PXRD symmetry-manifold Orbit-DiT rectified-flow generator configuration
+max_atoms: 1024
+
+model:
+  architecture: standard_orbit_dit
+  input_contract: deterministic_chemistry
+  periodic_representation: partner_ports
+  pxrd_conditioning_mode: condition_only
+  comb_mode: gpu_fast
+  backbone: dit
+  prediction_type: velocity
+  d_model: 1536
+  d_cond: 768
+  num_heads: 12
+  num_layers: 12
+  d_ffn: 1536
+  coord_scale: 8.0
+  num_covalent_rbf: 256
+  covalent_cutoff: 12.0
+  num_pbc_rbf: 123
+  pbc_cutoff: 10.0
+  pbc_knn: 12
+  num_graph_layers: 3
+  qk_norm: true
+  dropout: 0.05
+  drop_path_rate: 0.05
+  spectral_cross_attn: true
+  spec_token_dropout: 0.10
+
+pattern:
+  d_pattern: 512
+  pattern_layers: 2
+  pattern_heads: 8
+  pattern_ffn: 512
+
+flow:
+  flow_design: manifold_velocity
+  endpoint_objective: supercell_endpoint
+  coord_scale: 8.0
+  prediction_type: velocity
+  lattice_prior_type: volume_prior
+  lattice_decode_mode: manifold
+  geometry_stabilization_start: 0.5
+  geometry_latent_clip: 1.5
+  velocity_loss_weight: 1.0
+  lattice_velocity_weight: 0.35
+  bond_weight: 1.0
+  clash_weight: 0.2
+
+pxrd_flow:
+  pattern_dropout: 0.20
+  spectral_jitter: 0.06
+  spectral_cutout_prob: 0.50
+  spectral_cutout_frac: 0.06
+  clean_passthrough_prob: 0.15
+
+training:
+  effective_batch_size: 4096
+  max_steps: 100000
+  warmup_steps: 1000
+  optimizer: hybrid_muon_adamw
+  muon_lr: 1.0e-4
+  adamw_lr: 5.0e-5
+  lattice_lr_scale: 0.15
+  lattice_wd_scale: 3.0
+  weight_decay: 0.02
+  grad_clip: 25.0
+  ema_decay: 0.999
+  precision: bf16
+  sampler_temperature_alpha: 0.30

@@ -1,0 +1,20 @@
+# P-PXRD multimodal symmetry and Wyckoff predictor configuration
+model:
+  architecture: SymmetryWyckoffPredictor
+  d_model: 512
+  graph_layers: 4
+  fusion_layers: 6
+  heads: 8
+  pattern_layers: 4
+  graph_message_chunk: 8192
+  dropout: 0.05
+
+training:
+  effective_batch_size: 2048
+  max_steps: 12000
+  optimizer: AdamW
+  learning_rate: 2.5e-4
+  weight_decay: 0.01
+  grad_clip: 5.0
+  precision: bf16
+  sampler_temperature_alpha: 0.30

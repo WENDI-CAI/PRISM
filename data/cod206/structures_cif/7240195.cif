@@ -1,0 +1,48 @@
+# generated using pymatgen
+data_Ba2C4O4F
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   6.09480000
+_cell_length_b   6.09530000
+_cell_length_c   12.93700000
+_cell_angle_alpha   90.00000000
+_cell_angle_beta   89.99600000
+_cell_angle_gamma   90.00000000
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   Ba2C4O4F
+_chemical_formula_sum   'Ba4 C8 O8 F2'
+_cell_volume   480.60481958
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  O  O0  1  0.08200000  0.55530000  0.22700000  1
+  O  O1  1  0.91800000  0.55530000  0.77300000  1
+  O  O2  1  0.58200000  0.05530000  0.22700000  1
+  O  O3  1  0.41800000  0.05530000  0.77300000  1
+  C  C4  1  0.22000000  0.43370000  0.27100000  1
+  C  C5  1  0.78000000  0.43370000  0.72900000  1
+  C  C6  1  0.72000000  0.93370000  0.27100000  1
+  C  C7  1  0.28000000  0.93370000  0.72900000  1
+  O  O8  1  0.36600000  0.32910000  0.22200000  1
+  O  O9  1  0.63400000  0.32910000  0.77800000  1
+  O  O10  1  0.86600000  0.82910000  0.22200000  1
+  O  O11  1  0.13400000  0.82910000  0.77800000  1
+  C  C12  1  0.20000000  0.41110000  0.38700000  1
+  C  C13  1  0.80000000  0.41110000  0.61300000  1
+  C  C14  1  0.70000000  0.91110000  0.38700000  1
+  C  C15  1  0.30000000  0.91110000  0.61300000  1
+  Ba  Ba16  1  0.24300000  0.91681600  0.12270000  1
+  Ba  Ba17  1  0.75700000  0.91681600  0.87730000  1
+  Ba  Ba18  1  0.74300000  0.41681600  0.12270000  1
+  Ba  Ba19  1  0.25700000  0.41681600  0.87730000  1
+  F  F20  1  0.00000000  0.16500000  0.00000000  1
+  F  F21  1  0.50000000  0.66500000  0.00000000  1

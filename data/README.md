@@ -1,0 +1,4 @@
+# Data Directory
+
+- **Experimental COD-206 Benchmark (`data/cod206/`)**: Contains the 206 unseen experimental powder diffraction scans from the Crystallography Open Database (COD), raw and standardized reference CIFs, wavelength-independent momentum-transfer grids, blind chemical/periodic inputs, and experimental metadata.
+- **Training Corpus Policy**: The 1.15M-structure training corpus incorporates entries from the Cambridge Structural Database (CSD) accessed under an academic licence held by Peking University and therefore cannot be redistributed. Licensed users may retrieve CSD entries directly from the Cambridge Crystallographic Data Centre; public entries are openly accessible from COD, MC3D, CoRE MOF 2019, CURATED COFs, HOIP, and the additional public repositories listed in the Supplementary Information.

@@ -1,0 +1,42 @@
+# generated using pymatgen
+data_PbC4S2N
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   6.93808800
+_cell_length_b   7.14504700
+_cell_length_c   7.89114600
+_cell_angle_alpha   85.89206000
+_cell_angle_beta   66.55846000
+_cell_angle_gamma   67.59217000
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   PbC4S2N
+_chemical_formula_sum   'Pb2 C8 S4 N2'
+_cell_volume   330.32269052
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Pb  Pb0  1  0.30253500  0.04652500  0.34676000  1
+  Pb  Pb1  1  0.69746500  0.95347500  0.65324000  1
+  S  S2  1  0.76833370  0.79118260  0.34136860  1
+  S  S3  1  0.23166630  0.20881740  0.65863140  1
+  S  S4  1  0.81969650  0.19572490  0.40530590  1
+  S  S5  1  0.18030350  0.80427510  0.59469410  1
+  C  C6  1  0.89509130  0.90543826  0.15458680  1
+  C  C7  1  0.10490870  0.09456174  0.84541320  1
+  C  C8  1  0.91835062  0.08863288  0.18354040  1
+  C  C9  1  0.08164938  0.91136712  0.81645960  1
+  C  C10  1  0.02325934  0.18319460  0.02895360  1
+  C  C11  1  0.97674066  0.81680540  0.97104640  1
+  C  C12  1  0.45848220  0.41546900  0.03061807  1
+  C  C13  1  0.54151780  0.58453100  0.96938193  1
+  N  N14  1  0.34667710  0.43143370  0.24806710  1
+  N  N15  1  0.65332290  0.56856630  0.75193290  1

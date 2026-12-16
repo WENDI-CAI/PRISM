@@ -1,0 +1,50 @@
+# generated using pymatgen
+data_RaSO4
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   9.06956000
+_cell_length_b   5.51771000
+_cell_length_c   7.27476000
+_cell_angle_alpha   90.00000000
+_cell_angle_beta   90.00000000
+_cell_angle_gamma   90.00000000
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   RaSO4
+_chemical_formula_sum   'Ra4 S4 O16'
+_cell_volume   364.05228351
+_cell_formula_units_Z   4
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  S  S0  1  0.45310000  0.75000000  0.21890000  1
+  S  S1  1  0.95310000  0.75000000  0.28110000  1
+  S  S2  1  0.54690000  0.25000000  0.78110000  1
+  S  S3  1  0.04690000  0.25000000  0.71890000  1
+  O  O4  1  0.58920000  0.75000000  0.11180000  1
+  O  O5  1  0.08920000  0.75000000  0.38820000  1
+  O  O6  1  0.41080000  0.25000000  0.88820000  1
+  O  O7  1  0.91080000  0.25000000  0.61180000  1
+  O  O8  1  0.35890000  0.75000000  0.05280000  1
+  O  O9  1  0.85890000  0.75000000  0.44720000  1
+  O  O10  1  0.64110000  0.25000000  0.94720000  1
+  O  O11  1  0.14110000  0.25000000  0.55280000  1
+  O  O12  1  0.42830000  0.97750000  0.32480000  1
+  O  O13  1  0.92830000  0.52250000  0.17520000  1
+  O  O14  1  0.57170000  0.47750000  0.67520000  1
+  O  O15  1  0.07170000  0.02250000  0.82480000  1
+  O  O16  1  0.57170000  0.02250000  0.67520000  1
+  O  O17  1  0.07170000  0.47750000  0.82480000  1
+  O  O18  1  0.42830000  0.52250000  0.32480000  1
+  O  O19  1  0.92830000  0.97750000  0.17520000  1
+  Ra  Ra20  1  0.18448000  0.25000000  0.15557000  1
+  Ra  Ra21  1  0.68448000  0.25000000  0.34443000  1
+  Ra  Ra22  1  0.81552000  0.75000000  0.84443000  1
+  Ra  Ra23  1  0.31552000  0.75000000  0.65557000  1

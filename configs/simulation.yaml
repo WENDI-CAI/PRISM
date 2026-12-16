@@ -1,0 +1,20 @@
+# Forward powder X-ray diffraction simulation configuration
+grid:
+  q_min: 0.05
+  q_max: 4.60
+  n_bins: 8192
+
+regime_weights: [0.60, 0.25, 0.10, 0.05]  # common, single_tail, joint_tail, near_no_information
+curriculum_steps: 100000
+max_reflections: 10000000
+max_index: 2048
+max_scatter_atoms: 256
+instrument_backend: grouped_fft
+instrument_fast_options:
+  oversample: 4
+  min_samples_per_fwhm: 8
+  max_oversample: 32
+  log_width_step: 0.08
+  max_width_groups: 192
+  max_fft_bins: 1048576
+seed: 0

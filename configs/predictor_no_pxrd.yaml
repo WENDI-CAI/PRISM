@@ -1,0 +1,22 @@
+# P-noPXRD chemistry-only symmetry predictor ablation configuration
+model:
+  architecture: ChemistryOnlySymmetryPredictor
+  d_model: 512
+  graph_layers: 4
+  fusion_layers: 16
+  fusion_ffn: 2048
+  heads: 8
+  graph_message_chunk: 8192
+  dropout: 0.05
+  norm_first: false
+
+training:
+  effective_batch_size: 2048
+  max_steps: 12600
+  optimizer: AdamW
+  learning_rate: 2.0e-4
+  weight_decay: 0.015
+  ema_decay: 0.995
+  grad_clip: 2.0
+  precision: bf16
+  sampler_temperature_alpha: 0.30
